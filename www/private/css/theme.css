@@ -607,6 +607,46 @@ td.statusBarSeparator {
     overflow: visible;
 }
 
+/* 64px clears the title bar of a window at the top of the screen (52px on phones, 56px on desktop), so its close button stays reachable. */
+#signedOutNotice {
+    background-color: var(--surface-3);
+    border: 1px solid var(--menu-border);
+    border-radius: var(--radius);
+    color: var(--text);
+    inset: 64px var(--gutter) auto;
+    margin: 0 auto;
+    padding: 8px 8px 8px 16px;
+
+    &:popover-open {
+        align-items: center;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+    }
+
+    /* The generic button fill and border disappear on --surface-3. */
+    & > button {
+        background-color: color-mix(in srgb, var(--text) 10%, transparent);
+        border-color: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    & > button:hover {
+        background-color: color-mix(in srgb, var(--text) 18%, transparent);
+        border-color: var(--text-muted);
+    }
+
+    & > button:active {
+        background-color: color-mix(in srgb, var(--text) 26%, transparent);
+    }
+
+    @media (max-width: 640px) {
+        font-size: 16px;
+        line-height: 24px;
+        width: auto;
+    }
+}
+
 /* Windows (Mocha) and the dialog pages loaded inside them */
 
 .mocha {

@@ -1016,6 +1016,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 cache: "no-store"
             })
             .then(async (response) => {
+                    // stock ignores an expired login, so the page still looks signed in
+                    document.getElementById("signedOutNotice").togglePopover([401, 403].includes(response.status));
+
                     if (response.ok) {
                         document.getElementById("error_div").textContent = "";
 
@@ -2064,12 +2067,14 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         if (document.hidden)
             return;
 
+        // on every section, as the next update may be many minutes away after being hidden
+        syncData(100);
+
         switch (localPreferences.get("selected_window_tab")) {
             case "log":
                 window.qBittorrent.Log.load();
                 break;
             case "transfers":
-                syncData(100);
                 updatePropertiesPanel();
                 break;
         }
