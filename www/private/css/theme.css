@@ -954,6 +954,11 @@ fieldset.settings {
         position: static !important;
         transform: none !important;
     }
+
+    /* #metadataStatus already pads 28px inline for the icon, so the icon gives up its own width. */
+    & > .mochaErrorIcon {
+        margin: 0 -16px 0 0;
+    }
 }
 
 #metadataStatus,
@@ -3457,7 +3462,7 @@ img[src*="/wallet-open.svg"] { --icon: url("../images/wallet-open.svg"); --icon-
         padding: 12px var(--gutter);
         row-gap: 8px;
 
-        & > div {
+        & > div:not(.mochaErrorIcon) {
             display: flex;
             flex-basis: 100%;
             width: 100%;
