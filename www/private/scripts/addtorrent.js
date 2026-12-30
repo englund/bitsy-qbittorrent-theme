@@ -398,8 +398,21 @@ window.qBittorrent.AddTorrent ??= (() => {
             requests.push(fetch("api/v2/torrents/add", { method: "POST", body: groupFormData }));
         }
 
-        Promise.allSettled(requests).then(() => {
-            window.parent.qBittorrent.Client.closeFrameWindow(window);
+        Promise.allSettled(requests).then((results) => {
+            const failedEngines = [...groupedByEngine.keys()].filter((_, i) => !results[i].value?.ok);
+            if (failedEngines.length === 0) {
+                window.parent.qBittorrent.Client.closeFrameWindow(window);
+                return;
+            }
+
+            // stay open so the user can retry, without resending what was already added
+            urlEntries = urlEntries.filter(({ engine }) => failedEngines.includes(engine));
+            document.getElementById("loadingSpinner").style.display = "none";
+            form.querySelector("button[type=submit]").disabled = false;
+
+            const failedResponse = results.find(({ value }) => value?.ok === false)?.value;
+            const message = "QBT_TR(Unable to add torrents.)QBT_TR[CONTEXT=HttpServer]";
+            alert(failedResponse ? `${message} (${failedResponse.status})` : message);
         });
     };
 
